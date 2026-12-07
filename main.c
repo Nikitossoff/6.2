@@ -6,30 +6,32 @@ int main() {
     setlocale(LC_ALL, "Russian");
     setlocale(LC_NUMERIC, "C");
 
-    FILE *fin, *fres, *fout;
-    fin = fopen("fin.txt", "r");
-    fres = fopen("fres.txt", "w+");
-    fout = fopen("fout.txt", "w");
+    FILE *fin = fopen("fin.txt", "r");
+    FILE *fout = fopen("fout.txt", "w");
 
     char sym;
     printf("Введите символ для замены цифр: ");
     scanf(" %c", &sym);
 
+    char *text;
+    int len;
+    Vvod(fin, &text, &len);
+    fclose(fin);
+
     fprintf(fout, "Исходный текст:\n");
-    vivod(fin, fout);
+    Vivod(fout, text, len);
     fprintf(fout, "\n\n==================================\n");
 
-    if (estli(fin)) {
-        zamena(fin, fres, sym);
+    if (estli(text, len)) {
+        zamena(text, len, sym);
         fprintf(fout, "Результат (символ замены '%c'):\n", sym);
-        vivod(fres, fout);
+        Vivod(fout, text, len);
         fprintf(fout, "\n");
     } else {
         fprintf(fout, "В тексте нет чисел.\n");
     }
 
-    fclose(fin);
-    fclose(fres);
+    Ochistka(&text);
     fclose(fout);
 
     printf("Результат успешно записан в fout.txt!\n");

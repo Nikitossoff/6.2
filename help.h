@@ -4,8 +4,10 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-void vivod(FILE *src, FILE *fout);
-bool estli(FILE *fin);
-void zamena(FILE *fin, FILE *fres, char sym);
+void Vvod(FILE *fin, char **text, int *len);
+void Vivod(FILE *fout, char *text, int len);
+bool estli(char *text, int len);
+void zamena(char *text, int len, char sym);
+void Ochistka(char **text);
 
 #endif
