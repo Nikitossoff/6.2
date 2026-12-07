@@ -1,22 +1,35 @@
 #include "help.h"
 #include <stdlib.h>
 
-// 1 действие: посимвольное чтение текста из файла с динамическим расширением через realloc
-void Vvod(FILE *fin, char **text, int *len) {
-    *len = 0;
+// Выделение начальной памяти под строку
+void CreateText(char **text) {
     *text = (char *)malloc(1 * sizeof(char));
-    int c = fgetc(fin);
-    while (c != EOF) {
-        *text = (char *)realloc(*text, (*len + 2) * sizeof(char));
-        (*text)[*len] = (char)c;
-        (*len)++;
-        c = fgetc(fin);
-    }
+    (*text)[0] = '\0';
+    return;
+}
+
+// Добавление одного символа в динамическую строку через realloc
+void DobSimvol(char **text, int *len, char c) {
+    *text = (char *)realloc(*text, (*len + 2) * sizeof(char));
+    (*text)[*len] = c;
+    (*len)++;
     (*text)[*len] = '\0';
     return;
 }
 
-// 1 действие: единая подпрограмма вывода текста в файл
+// Ввод текста из файла (подпрограммы CreateText и DobSimvol внутри Vvod)
+void Vvod(FILE *fin, char **text, int *len) {
+    *len = 0;
+    CreateText(text);
+    int c = fgetc(fin);
+    while (c != EOF) {
+        DobSimvol(text, len, (char)c);
+        c = fgetc(fin);
+    }
+    return;
+}
+
+// Единая подпрограмма вывода текста в файл
 void Vivod(FILE *fout, char *text, int len) {
     for (int i = 0; i < len; i++) {
         fputc(text[i], fout);
@@ -24,7 +37,7 @@ void Vivod(FILE *fout, char *text, int len) {
     return;
 }
 
-// 1 действие: проверка наличия чисел (цифр) в тексте (Алгоритм 4)
+// Проверка наличия чисел (цифр) в тексте (Алгоритм 4)
 bool estli(char *text, int len) {
     bool found = false;
     int i = 0;
@@ -38,7 +51,7 @@ bool estli(char *text, int len) {
     return found;
 }
 
-// 1 действие: замена всех чисел заданным символом по количеству цифр
+// Замена всех чисел заданным символом по количеству цифр
 void zamena(char *text, int len, char sym) {
     for (int i = 0; i < len; i++) {
         if (text[i] >= '0' && text[i] <= '9') {
@@ -48,7 +61,7 @@ void zamena(char *text, int len, char sym) {
     return;
 }
 
-// 1 действие: освобождение динамической памяти
+// Освобождение динамической памяти
 void Ochistka(char **text) {
     free(*text);
     return;
